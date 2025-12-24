@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Barış Store</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af);
+  color:white;
+  text-align:center;
+}
+.container{max-width:420px;margin:auto;padding:20px;display:none}
+img{
+  width:120px;height:120px;border-radius:50%;
+  margin:20px auto;display:none;
+}
+a{
+  display:block;
+  background:rgba(255,255,255,.15);
+  padding:15px;
+  margin:12px 0;
+  border-radius:30px;
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+#loading{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:24px;
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<audio id="music" loop>
+  <source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Scott_Holmes_Music/Corporate__Motivational_Music/Scott_Holmes_Music_-_06_-_Upbeat_Party.mp3">
+</audio>
+
+<div id="loading">Yükleniyor...</div>
+
+<div class="container" id="content">
+  <img id="logo">
+  <h1>Barış Store</h1>
+  <p>Paylaşılan Linkler</p>
+  <div id="list"></div>
+</div>
+
+<script>
+const music=document.getElementById("music");
+function startMusic(){ music.play().catch(()=>{}); }
+
+setTimeout(()=>{
+  document.getElementById("loading").style.display="none";
+  document.getElementById("content").style.display="block";
+
+  let links=JSON.parse(localStorage.getItem("links"))||[];
+  let logo=localStorage.getItem("logo");
+
+  if(logo){
+    const img=document.getElementById("logo");
+    img.src=logo;
+    img.style.display="block";
+  }
+
+  list.innerHTML="";
+  links.forEach(l=>{
+    list.innerHTML+=`<a href="${l.url}" target="_blank">${l.title}</a>`;
+  });
+
+},1200);
+</script>
+
+</body>
+</html>
